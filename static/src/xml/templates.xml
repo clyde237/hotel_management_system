@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright (c) 2015-Present Webkul Software Pvt. Ltd. (<https://webkul.com/>) -->
+<!-- See LICENSE file for full copyright and licensing details. -->
+<!-- "License URL : <https://store.webkul.com/license.html/>" -->
+<templates xml:space="preserve">
+    <!-- Multi-Hotel Card Template -->
+    <t t-name="hotel_management_system.multi-hotel-card-template">
+        <div class="mh-card row g-0 rounded-4 overflow-hidden shadow-sm h-100" style="min-height:350px;">
+
+            <div class="col-12 col-lg-7">
+                <div class="mh-card-image h-100">
+                    <t t-if="hotel.image">
+                        <img t-att-src="'data:image/jpeg;base64,'+hotel.image" t-att-alt="hotel.name" class="w-100 h-100" style="object-fit:cover;"/>
+                    </t>
+                    <t t-else="">
+                        <img src="/hotel_management_system/static/img/vector/default_hotel.png" t-att-alt="hotel.name" class="w-100 h-100" style="object-fit:cover;"/>
+                    </t>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-5 d-flex flex-column justify-content-center p-4 bg-light text-start">
+                <h3 class="fw-bold mb-2 text-dark">
+                    <t t-out="hotel.name"/>
+                </h3>
+
+                <p class="fst-italic text-primary small mb-2">
+                    <t t-out="hotel.tagline or ''"/>
+                </p>
+
+                <p class="text-muted small mb-3" style="line-height:1.4em;">
+                    <t t-out="hotel.description or ''"/>
+                </p>
+
+                <p class="text-muted small mb-2 d-flex align-items-center">
+                    <!-- <i class="fa fa-map-marker-alt me-2 text-secondary"></i> -->
+                    <span>
+                        <t t-out="hotel.address or ''"/>
+                    </span>
+                </p>
+
+                <p class="text-muted small mb-4 d-flex align-items-center">
+                    <i class="fa fa-bed me-2 text-secondary"></i>
+                    <span>Total Rooms: <t t-out="hotel.number_of_rooms"/>
+                    </span>
+                </p>
+
+                <div class="mt-auto">
+                    <a t-attf-href="/shop?hotel_id={{hotel.id}}" class="btn btn-outline-primary rounded-pill px-4 py-2 fw-semibold shadow-sm">
+                            Explore Rooms <i class="fa fa-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

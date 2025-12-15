@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (c) 2016-Present Webkul Software Pvt. Ltd. (<https://webkul.com/>;) -->
+<!-- See LICENSE file for full copyright and licensing details. -->
+<!-- License URL : https://store.webkul.com/license.html/ -->
+<odoo>
+    <!-- New UI -->
+    <template id="s_hotel_homepage_room_snippet" name="Room snippet">
+        <section class="roomMainSection py-5 bg-white" style="border-bottom: 1px solid #d7d7d7;" data-scroll-background-ratio="1">
+            <div class="container text-center" data-name="Box">
+                <h2 class="fw-bold display-6 mb-3">Available Rooms</h2>
+                <div class="mx-auto" style="max-width: 720px; margin-bottom:50px;">
+                    <p class="text-muted lead mb-3">
+                        Families travelling with kids will find Amboseli national park a safari destination matched to no other,
+                        with less tourist traffic, breathtaking open space.
+                    </p>
+                    <div class="mx-auto" style="width:100px;height:1px;background:#000;border-radius:2px;"></div>
+                </div>
+                <div class="selectiveRoomforhomePage position-relative"></div>
+            </div>
+        </section>
+    </template>
+
+
+
+<!-- Hotel Offerings snippet -->
+    <template id="s_hotel_homepage_offering_snippet" name="Offering snippet">
+        <section class="offeringMainSection py-5 bg-white" style="border-bottom: 1px solid #d7d7d7;" data-scroll-background-ratio="1">
+            <div class="container text-center" data-name="Box">
+                <h2 class="fw-bold display-6 mb-3">Our Offerings</h2>
+                <div class="mx-auto" style="max-width: 720px; margin-bottom:50px;">
+                    <p class="text-muted lead mb-3">
+                        Families travelling with kids will find Amboseli national park a safari destination matched to no other,
+                        with less tourist traffic, breathtaking open space.
+                    </p>
+                    <div class="mx-auto" style="width:100px;height:1px;background:#000;border-radius:2px;"></div>
+                </div>
+                <div class="selectiveOfferingsforhomePage position-relative"></div>
+            </div>
+        </section>
+    </template>
+
+
+</odoo>

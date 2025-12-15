@@ -1,0 +1,431 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (c) 2016-Present Webkul Software Pvt. Ltd. (<https://webkul.com/>;) -->
+<!-- See LICENSE file for full copyright and licensing details. -->
+<!-- License URL : https://store.webkul.com/license.html/ -->
+<odoo>
+    <template id="hotel_snippetace_into_bar" inherit_id="website.snippets" name="Hotel Management Snippetbar">
+        <xpath expr="//snippets[@id='snippet_groups']" position="before">
+            <snippets id="hotel_content" string="Hotel Snippets">
+                <t t-snippet="hotel_management_system.hotel_homepage_snippet"
+                    t-thumbnail="/hotel_management_system/static/src/img/snippets_thumbs/header_bg.png"/>
+
+                <t t-snippet="hotel_management_system.s_hotel_homepage_room_snippet"
+                    t-thumbnail="/hotel_management_system/static/src/img/snippets_thumbs/header_bg.png"/>
+                    
+                <t t-snippet="hotel_management_system.custom_trending_rooms"
+                    string="Trending Rooms snippet"
+                    t-thumbnail="/hotel_management_system/static/src/img/snippets_thumbs/header_bg.png"/>
+
+                <t t-snippet="hotel_management_system.custom_trending_services"
+                    string="Trending Services snippet"
+                    t-thumbnail="/hotel_management_system/static/src/img/snippets_thumbs/header_bg.png"/>
+
+                <t t-snippet="hotel_management_system.multiple_hotel_snippet"
+                    string="Multi Hotel Snippet"
+                    t-thumbnail="/hotel_management_system/static/src/img/snippets_thumbs/header_bg.png"/>
+                
+                <!-- Hotel offerings snippet -->
+                <t t-snippet="hotel_management_system.s_hotel_homepage_offering_snippet"
+                    t-thumbnail="/hotel_management_system/static/src/img/snippets_thumbs/header_bg.png"/>
+            </snippets>
+        </xpath>
+    </template>
+
+    <template id="hotel_homepage_snippet" name="Availability Search snippet">
+        <section class="s_hotel_banner d-flex flex-column justify-content-between text-center text-light"
+                style="background-image: url('/hotel_management_system/static/src/img/snippets_thumbs/header_bg.png'); min-height:80vh; background-size:cover; background-position:center;">
+            
+            <!-- Centered Title + Tagline -->
+            <div class="d-flex flex-column justify-content-center align-items-center flex-grow-1">
+                <h1 id="hotel_management_msg" class="fw-bold display-4 mb-3">
+                    Hotel Dominic Parks
+                </h1>
+                <h2 class="fw-light" style="font-size:2rem;">
+                    A peaceful escape
+                </h2>
+            </div>
+
+            <!-- Booking Panel at Bottom -->
+            <div id="homepage_booking_panel" class="py-6">
+                <form action="/shop">
+                    <div class="search-config">
+                        <div class="custom-select">
+                            <div class="label">
+                                <i class="fa fa-map-marker"/>
+                                Select Hotel
+                            </div>
+                            <input type="number" required="required" name="hotel_id" style="display:none;" id="hotel_id"/>
+                            <input required="required" type="text" class="form-control" id="selected_hotel" readonly="readonly" placeholder="Select Hotel" />
+                            <div class="dropdown-content" id="hotel_dropdown"></div>
+                        </div>
+
+                        <div class="date-conatiner">
+                            <div class="label">
+                                <i class="fa fa-calendar"/>
+                                Select Check In
+                            </div>
+                            <input type="text" id="check_in" required="required" placeholder="Select Check In" class="form-control datetimepicker-input" name="check_in" data-widget="datetime-picker" data-widget-type="date"/>
+                        </div>
+
+                        <div class="date-conatiner">
+                            <div class="label">
+                                <i class="fa fa-calendar"/>
+                                Select Check Out
+                            </div>
+                            <input type="text" id="check_out" required="required" placeholder="Select Check Out" class="form-control datetimepicker-input" name="check_out" data-widget="datetime-picker" data-widget-type="date"/>
+                        </div>
+
+                        <div class="travellers-container">
+                            <div class="label">
+                                <i class="fa fa-users"/>
+                                Select Members
+                            </div>
+
+                            <input id="travellers-input" class="form-control" type="text" readonly="readonly" placeholder="0 members" />
+
+                            <div id="travellers-dropdown" class="travellers-dropdown">
+                                <div class="traveller-field">
+                                    <label for="wk_adult">Adults (Greater than 18)</label>
+                                    <button class="number-button" type="button" data-action="minus" style="margin-right:-9%; margin-bottom:3%;"><span style="font-size:148%;">-</span></button>
+                                    <input class="form-control no-spinner" style="width:47px;" min="0" value="0" step="1" name="adult" id="wk_adult" type="number" oninput="this.value = this.value.replace(/[^0-9]/g, '');"/>
+                                    <button class="number-button" type="button" data-action="plus" style="margin-left:-9%; margin-bottom:3%;">+</button>
+                                </div>
+                                <div class="traveller-field">
+                                    <label for="wk_child">Children (Less than 18)</label>
+                                    <button class="number-button" type="button" data-action="minus" style="margin-right:-9%; margin-bottom:3%;"><span style="font-size:148%;">-</span></button>
+                                    <input class="form-control no-spinner" style="width:47px;" min="0" value="0" step="1" name="child" id="wk_child" type="number" oninput="this.value = this.value.replace(/[^0-9]/g, '');" />
+                                    <button class="number-button" type="button" data-action="plus" style="margin-left:-9%; margin-bottom:3%;">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn">
+                            <i class="fa fa-search"/>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </template>
+
+    <!-- New UI -->
+    <template id="home_rooms" name="Website Room Display">
+        <div class="room-carousel owl-carousel">
+            <t t-foreach="product_ids" t-as="product">
+                <t t-set="combination_info"
+                    t-value="product._get_combination_info(only_template=True, add_qty=add_qty or 1)" />
+
+                <div class="card border-0 shadow-sm rounded-3 overflow-hidden mx-2">
+                    <div class="position-relative">
+                        <t t-if="product.image_1920">
+                            <img t-att-src="image_data_uri(product.image_1920)"
+                                class="img-fluid w-100"
+                                style="height:280px;object-fit:cover;"
+                                t-att-alt="product.name"/>
+                        </t>
+                        <t t-else="">
+                            <img class="img-fluid w-100"
+                                t-attf-src="/web/image/product.template/{{product.id}}/image_1024"
+                                t-att-alt="product.name"
+                                style="height:280px;object-fit:cover;"/>
+                        </t>
+
+                        <div class="position-absolute bottom-0 start-0 p-2 text-dark"
+                            style="backdrop-filter: blur(6px); background: rgba(255,255,255,0.65); display:inline-block;">
+                            <span class="fw-bold">
+                                <t t-if="combination_info['price']">
+                                    <t t-esc="combination_info['price']"
+                                    t-options="{'widget': 'monetary', 'display_currency': website.currency_id}" />
+                                </t>
+                                <span>/ night</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h5 class="fw-semibold mb-0 text-start" t-esc="product.name"/>
+                            <div class="d-flex gap-3">
+                                <span class="text-muted small" title="Adults allowed">
+                                    <i class="fa fa-user me-1"></i>
+                                    <t t-esc="product.max_adult or 0"/>
+                                </span>
+                                <span class="text-muted small" title="Children allowed">
+                                    <i class="fa fa-child me-1"></i>
+                                    <t t-esc="(product.max_child or 0) + (product.max_infants or 0)"/>
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Description -->
+                        <p class="text-muted small mb-3"
+                            style="min-height:40px;max-height:40px;overflow:hidden;">
+                            <t t-esc="product.product_website_description"/>
+                        </p>
+
+                        <!-- Book Button (light rectangle, left aligned) -->
+                        <div class="text-start">
+                            <a t-att-href="product.website_url"
+                            class="btn btn-outline-dark px-4 py-2 rounded-0">
+                                Book Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </div>
+    </template>
+
+    <template id="custom_trending_rooms" name="Trending Rooms snippet">
+        <section class="mb32 swiper_data trendingRoomSection">
+            <div class="container-fluid swiper_data">
+                <div class="jumbotron ms32 me32 mt32 swiper_data" data-name="Box">
+                    <div class="text-md-center swiper_data row">
+                        <div class="col-12">
+                            <h1 class="ourRoomsbodyhead swiper_data">
+                                Trending Rooms
+                            </h1>
+                        </div>
+                        <div class="col">
+                            <p class="ourRoomsbodyTitle swiper_data">Lorem Ipsum is simply dummy
+                                text of the
+                                printing and typesetting industry. Lorem Ipsum is simply dummy text
+                                of the printing and typesetting industry. Lorem Ipsum is simply
+                                dummy text of the printing and typesetting industry. Lorem Ipsum is
+                                simply dummy text of the printing and typesetting industry. </p>
+                        </div>
+                    </div>
+                    <div class="trending_room_data w-100 mx-auto">
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <!-- trending services -->
+    <template id="custom_trending_services" name="Trending Services snippet">
+        <section class="mb32 swiper_data trendingServiceSection">
+            <div class="container-fluid swiper_data">
+                <div class="jumbotron ms32 me32 mt32 swiper_data" data-name="Box">
+                    <div class="text-md-center swiper_data row">
+                        <div class="col-12">
+                            <h1 class="ourRoomsbodyhead swiper_data">
+                                Trending Services
+                            </h1>
+                        </div>
+                        <div class="col">
+                            <p class="ourRoomsbodyTitle swiper_data">
+                                Lorem Ipsum is simply dummy text of the printing and typesetting industry. 
+                                Replace this with your hotel services description.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="trending_service_data w-100 mx-auto">
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <!-- new ui -->
+    <template id="multiple_hotel_snippet" name="Multi Hotel Support">
+        <section class="multiHotelSection bg-white" style="border-bottom: 1px solid rgb(215, 215, 215);padding-top: 30px;" data-snippet="true" data-name="Multi Hotel Snippet" data-drop-in="section">
+            <div class="container text-center">
+                <h2 class="fw-bold display-6 mb-3">Hotels</h2>
+
+                <div class="mx-auto" style="max-width: 720px;">
+                    <p class="text-muted lead mb-3">
+                        Families travelling with kids will find Amboseli national park a safari destination matched to no other,
+                        with less tourist traffic, breathtaking open space.
+                    </p>
+                    <div class="mx-auto" style="width:100px;height:1px;background:#000;border-radius:2px;"></div>
+                </div>
+                <div class="mh-card-box owl-carousel mt-5"></div>
+            </div>
+        </section>
+    </template>
+
+    <template id="hotel_trending_products_test" name="Hotel Trending Products snippet test">
+        <section class="sectionWrapper" style="border-bottom: 1px solid rgb(215, 215, 215);">
+            <section class="swiper" style="overflow-x:hidden !important;">
+                <div class="swiper_data" data-swiper-parallax="600"
+                    data-swiper-parallax-scale="0.85"></div>
+
+                <div class="swiper-wrapper">
+                    <t t-foreach="product_ids" t-as='product'>
+                        <figure class="swiper-slide">
+
+                            <div class="cardPopout" data-swiper-parallax="30"
+                                data-swiper-parallax-scale="0.9" data-swiper-parallax-opacity="0.8"
+                                data-swiper-parallax-duration="1000">
+
+                                <t t-if="product.image_1920">
+                                    <img class="trending_room_image swiper_data"
+                                        t-att-src="image_data_uri(product.image_1920)"
+                                        width="800" height="400" data-swiper-parallax="80"
+                                        data-swiper-parallax-duration="2000"
+                                        t-att-alt="product.name"
+                                    />
+                                </t>
+                                <t t-else="">
+                                    <img class="trending_room_image swiper_data"
+                                        t-attf-src="/web/image/product.template/{{product.id}}/image_1024"
+                                        t-att-alt="product.name" width="800" height="400"
+                                        data-swiper-parallax="80"
+                                        data-swiper-parallax-duration="2000" />
+                                </t>
+
+                                <h2 class="title" data-swiper-parallax="80"
+                                    data-swiper-parallax-duration="1000">
+                                    <t t-esc='product.name' />
+                                </h2>
+
+                                <h4 class="subtitle" data-swiper-parallax="80"
+                                    data-swiper-parallax-duration="1500">
+                                    <span class="fa fa-eye mx-2"></span>
+                                    <t t-esc='product.count' />
+                                </h4>
+
+                                <figcaption data-swiper-parallax="80"
+                                    data-swiper-parallax-duration="1250">
+
+                                    <p>
+                                        <t t-esc="product.product_website_description" />
+                                    </p>
+                                </figcaption>
+
+                                <a class="swiper_data" t-att-href="product.website_url"
+                                    title="Continue Reading"
+                                    data-swiper-parallax="80" data-swiper-parallax-opacity="0.2"
+                                    data-swiper-parallax-duration="1750"> Continue Reading <svg
+                                        xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                        fill="currentColor" class="bi bi-arrow-right-short"
+                                        viewBox="0 0 16 16">
+                                        <path fill-rule="evenodd"
+                                            d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8" />
+                                    </svg>
+                                </a>
+
+                            </div>
+
+                        </figure>
+
+
+                    </t>
+
+                </div>
+            </section>
+        </section>
+    </template>
+
+    <template id="hotel_trending_services_snippet" name="Hotel Trending Services Snippet">
+        <section class="sectionWrapper" style="border-bottom: 1px solid rgb(215, 215, 215);">
+            <section class="swiper" style="overflow-x:hidden !important;">
+
+                <div class="swiper_data" data-swiper-parallax="600"
+                    data-swiper-parallax-scale="0.85"></div>
+
+                <div class="swiper-wrapper">
+                    <t t-foreach="service_ids" t-as='service'>
+                        <figure class="swiper-slide">
+
+                            <div class="cardPopout" data-swiper-parallax="30"
+                                data-swiper-parallax-scale="0.9" data-swiper-parallax-opacity="0.8"
+                                data-swiper-parallax-duration="1000">
+
+                                <t t-if="service.logo">
+                                    <img class="service_logo swiper_data"
+                                        t-att-src="image_data_uri(service.logo)"
+                                        width="200" height="200"
+                                        data-swiper-parallax="80"
+                                        data-swiper-parallax-duration="2000"
+                                        t-att-alt="service.name"
+                                    />
+                                </t>
+                                <t t-else="">
+                                    <img class="service_logo swiper_data"
+                                        src="/web/static/img/placeholder.png"
+                                        width="200" height="200"
+                                        data-swiper-parallax="80"
+                                        data-swiper-parallax-duration="2000"
+                                        alt="No logo"/>
+                                </t>
+
+                                <h2 class="title" data-swiper-parallax="80"
+                                    data-swiper-parallax-duration="1000">
+                                    <t t-esc='service.name' />
+                                </h2>
+
+                                <h4 class="subtitle" data-swiper-parallax="80"
+                                    data-swiper-parallax-duration="1500">
+                                    <t t-if="service.service_type == 'free'">
+                                        <span class="badge bg-success">Free</span>
+                                    </t>
+                                    <t t-else="">
+                                        <span class="fa fa-tag mx-2"></span>
+                                        <t t-esc='service.amount' /> 
+                                        <t t-esc="website.currency_id.symbol" />
+                                    </t>
+                                </h4>
+
+                                <figcaption data-swiper-parallax="80"
+                                    data-swiper-parallax-duration="1250">
+                                    <p>
+                                        <t t-esc="service.product_id.website_description" />
+                                    </p>
+                                </figcaption>
+
+                                <a class="swiper_data" t-att-href="service.product_id.website_url"
+                                    title="View Service"
+                                    data-swiper-parallax="80" data-swiper-parallax-opacity="0.2"
+                                    data-swiper-parallax-duration="1750"> Learn More
+                                    <i class="bi bi-arrow-right-short"></i>
+                                </a>
+
+                            </div>
+
+                        </figure>
+                    </t>
+                </div>
+            </section>
+        </section>
+    </template>
+
+    <!-- Hotel Offerings Template -->
+    <template id="home_offerings" name="Website Offerings Display">
+        <div class="offerings-carousel owl-carousel">
+            <t t-foreach="service_ids" t-as="service">
+                <div class="card border-0 shadow-sm rounded-3 overflow-hidden mx-2">
+                    <!-- Wrapper for the image link -->
+                    <a t-att-href="service.product_id.website_url" title="View Service">
+                        <div class="position-relative">
+                            <t t-if="service.logo">
+                                <img t-att-src="image_data_uri(service.logo)"
+                                    class="img-fluid w-100"
+                                    style="height:280px;object-fit:cover;"
+                                    t-att-alt="service.name"/>
+                            </t>
+                            <t t-else="">
+                                <img class="img-fluid w-100"
+                                    t-attf-src="/web/image/service.template/{{service.id}}/image_1024"
+                                    t-att-alt="service.name"
+                                    style="height:280px;object-fit:cover;"/>
+                            </t>
+                        </div>
+                    </a>
+                    <div class="card-body">
+                        <div class="text-start">
+                            <h5 class="fw-semibold mb-0" t-esc="service.name"/>
+                            <hr class="my-2" style="border-top: 2px solid #ddd; width: 25%;"/>
+                            <div style="height: 48px; overflow: hidden;">
+                                <p class="mb-0 text-muted" t-esc="service.description or '&#xA0;'" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </div>
+    </template>
+</odoo>
